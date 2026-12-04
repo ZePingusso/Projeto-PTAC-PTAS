@@ -36,12 +36,13 @@ O projeto utiliza o MongoDB Atlas como banco de dados na nuvem.
 
 **Configuração da conexão:**
 
-A aplicação utiliza a variável de ambiente `MONGODB_URI` para estabelecer a conexão com o banco.
+A aplicação utiliza a variável de ambiente `DATABASE_URL` para estabelecer a conexão com o banco.
 
 No arquivo `.env`, deve ser configurada a seguinte variável:
 
 ```env
-MONGODB_URI=sua_string_de_conexao
+PORT=3000
+DATABASE_URL="mongodb+srv://username:password@cluster0.xxxxxx(sequência de 5 letras disponibilizada no cluster).mongodb.net/nomedobanco?retryWrites=true&w=majority"
 ```
 
 A string de conexão e a senha não são disponibilizadas publicamente por questões de segurança.
