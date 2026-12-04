@@ -153,10 +153,10 @@ O arquivo `src/models/personModel.js` utiliza o Prisma Client para executar as o
 - `create()`: cadastrar pessoas.
 - `updateMany()`: atualizar e realizar exclusão lógica.
 
-### Exclusão lógica
+### Exclusão definitiva (Hard Delete)
 
-O sistema utiliza o campo `deletedAt` para implementar a exclusão lógica.
+O sistema utiliza a exclusão definitiva para remover pessoas cadastradas.
 
-Quando uma pessoa é excluída, sua data de exclusão é registrada, mantendo o documento armazenado no MongoDB Atlas.
+Quando uma pessoa é excluída, o registro é removido permanentemente do MongoDB Atlas, não permanecendo disponível nas consultas da API.
 
-Dessa forma, os registros excluídos deixam de aparecer nas consultas normais, mas não são removidos definitivamente do banco de dados.
+Dessa forma, após a exclusão, os dados não podem ser recuperados pelo sistema.
