@@ -1,4 +1,4 @@
-const URL_BASE = 'http://localhost:3000/api/v1/peoples'
+const URL_BASE = 'http://localhost:3000/api/v2/peoples'
 
 function converterUsuario(pessoa) {
   return {
