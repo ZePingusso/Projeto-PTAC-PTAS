@@ -1,5 +1,4 @@
-
-const URL_BASE = 'http://localhost:3000/api/v2/peoples'
+const URL_BASE = 'http://localhost:3000/api/v1/peoples'
 
 function converterUsuario(pessoa) {
   return {
@@ -25,6 +24,22 @@ function converterPessoa(usuario) {
   };
 }
 
+function extrairLista(dados) {
+  if (Array.isArray(dados)) {
+    return dados;
+  }
+
+  if (Array.isArray(dados.data)) {
+    return dados.data;
+  }
+
+  return [];
+}
+
+function extrairPessoa(dados) {
+  return dados.data || dados;
+}
+
 async function verificarResposta(resp) {
   const dados = await resp.json();
 
@@ -47,7 +62,7 @@ export async function getUsuarios(signal) {
   const resp = await fetch(URL_BASE, { signal });
   const dados = await verificarResposta(resp);
 
-  return dados.data.map(converterUsuario);
+  return extrairLista(dados).map(converterUsuario);
 }
 
 export async function postUsuario(novoUsuario) {
@@ -59,7 +74,7 @@ export async function postUsuario(novoUsuario) {
 
   const dados = await verificarResposta(resp);
 
-  return converterUsuario(dados.data);
+  return converterUsuario(extrairPessoa(dados));
 }
 
 export async function putUsuario(id, dadosAtualizados) {
@@ -71,7 +86,7 @@ export async function putUsuario(id, dadosAtualizados) {
 
   const dados = await verificarResposta(resp);
 
-  return converterUsuario(dados.data);
+  return converterUsuario(extrairPessoa(dados));
 }
 
 export async function deleteUsuario(id) {
