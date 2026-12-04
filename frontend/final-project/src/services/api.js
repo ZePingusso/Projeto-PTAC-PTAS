@@ -1,12 +1,12 @@
 
-const URL_BASE = 'http://localhost:3000/peoples';
+const URL_BASE = 'http://localhost:3000/api/v2/peoples'
 
 function converterUsuario(pessoa) {
   return {
     id: pessoa.id,
-    nome: pessoa.name,
-    email: pessoa.email,
-    cpf: pessoa.cpf,
+    nome: pessoa.name || '',
+    email: pessoa.email || '',
+    cpf: pessoa.cpf || '',
     cargo: pessoa.category === 'student' ? 'Aluno' : 'Professor',
     disciplina: pessoa.discipline || '',
     senha: ''
@@ -25,14 +25,29 @@ function converterPessoa(usuario) {
   };
 }
 
-export async function getUsuarios(signal) {
-  const resp = await fetch(URL_BASE, { signal });
-
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-
+async function verificarResposta(resp) {
   const dados = await resp.json();
 
-  return dados.map(converterUsuario);
+  console.log('Status:', resp.status);
+  console.log('Resposta do backend:', dados);
+
+  if (!resp.ok) {
+    throw new Error(
+      dados.detalhe ||
+      dados.titulo ||
+      dados.erro ||
+      `HTTP ${resp.status}`
+    );
+  }
+
+  return dados;
+}
+
+export async function getUsuarios(signal) {
+  const resp = await fetch(URL_BASE, { signal });
+  const dados = await verificarResposta(resp);
+
+  return dados.data.map(converterUsuario);
 }
 
 export async function postUsuario(novoUsuario) {
@@ -42,20 +57,9 @@ export async function postUsuario(novoUsuario) {
     body: JSON.stringify(converterPessoa(novoUsuario))
   });
 
-  const dados = await resp.json();
+  const dados = await verificarResposta(resp);
 
-  console.log('Status:', resp.status);
-  console.log('Resposta do backend:', dados);
-
-  if (!resp.ok) {
-    throw new Error(
-      dados.detalhes
-        ? dados.detalhes.join(', ')
-        : dados.erro || `HTTP ${resp.status}`
-    );
-  }
-
-  return converterUsuario(dados);
+  return converterUsuario(dados.data);
 }
 
 export async function putUsuario(id, dadosAtualizados) {
@@ -65,9 +69,9 @@ export async function putUsuario(id, dadosAtualizados) {
     body: JSON.stringify(converterPessoa(dadosAtualizados))
   });
 
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const dados = await verificarResposta(resp);
 
-  return converterUsuario(await resp.json());
+  return converterUsuario(dados.data);
 }
 
 export async function deleteUsuario(id) {
@@ -75,5 +79,5 @@ export async function deleteUsuario(id) {
     method: 'DELETE'
   });
 
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  await verificarResposta(resp);
 }

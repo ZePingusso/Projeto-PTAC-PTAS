@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-export default function TabelaUsuarios({ usuarios, onEditar, onExcluir }) {
+export default function TabelaUsuarios({ usuarios = [], onEditar, onExcluir }) {
   const [busca, setBusca] = useState('');
   const [filtroCargo, setFiltroCargo] = useState('Todos');
 
   const listaFiltrada = usuarios.filter((u) => {
     const bateCargo = filtroCargo === 'Todos' || u.cargo === filtroCargo;
     const bateBusca =
-      u.nome.toLowerCase().includes(busca.toLowerCase()) ||
-      u.cpf.includes(busca);
+      (u.nome || '').toLowerCase().includes(busca.toLowerCase()) ||
+      (u.cpf || '').includes(busca);
     return bateCargo && bateBusca;
   });
 
