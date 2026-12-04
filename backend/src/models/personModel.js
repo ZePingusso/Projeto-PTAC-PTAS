@@ -1,7 +1,5 @@
-
 import prisma from '../lib/prisma.js'
 
-// Considera pessoas que não foram excluídas.
 const filtroAtivos = {
     OR: [
         { deletedAt: null },
@@ -113,16 +111,14 @@ export async function patch(id, dados) {
     return await findById(id)
 }
 
+
 export async function remove(id) {
-    const resultado = await prisma.person.updateMany({
+    const resultado = await prisma.person.deleteMany({
         where: {
-            legacyId: Number(id),
-            ...filtroAtivos
-        },
-        data: {
-            deletedAt: new Date()
+            legacyId: Number(id)
         }
     })
 
     return resultado.count > 0
 }
+
