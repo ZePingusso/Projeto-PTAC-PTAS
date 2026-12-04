@@ -112,14 +112,6 @@ model Person {
 }
 ```
 
-### Configuração da conexão
-
-A conexão é realizada por meio da variável `DATABASE_URL`, definida no arquivo `.env`:
-
-```env
-DATABASE_URL="mongodb+srv://USUARIO:SENHA@SEU_CLUSTER.mongodb.net/ptas3"
-```
-
 A instância do Prisma Client é criada em `src/lib/prisma.js`:
 
 ```javascript
